@@ -3,8 +3,11 @@ import Seo from '../components/Seo'
 import FAQ from '../components/FAQ'
 import { Button, Section, SectionHeading, CTASection } from '../components/ui'
 import { SITE, org, services, nameOf, process } from '../data/site'
+import { NotFound } from './Pages'
 export default function Service() {
-  const { slug } = useParams(); const s = services.find((x) => x.slug === slug); const path = `/services/${slug}/`
+  const { slug } = useParams(); const s = services.find((x) => x.slug === slug)
+  if (!s) return <NotFound />
+  const path = `/services/${slug}/`
   const schema = { '@context': 'https://schema.org', '@graph': [org, { '@type': 'Service', name: s.name, serviceType: s.name, provider: { '@id': SITE + '/#business' }, url: SITE + path },
     { '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: SITE + '/' }, { '@type': 'ListItem', position: 2, name: s.name, item: SITE + path }] }] }
   return (<>
